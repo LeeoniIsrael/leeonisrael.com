@@ -11,6 +11,7 @@ export type Project = {
   image?: string;
   github?: string;
   live?: string;
+  liveLabel?: string;
   publication?: string;
   visual?: "kavanah" | "apex" | "onhand" | "ocean" | "cocky" | "kimo";
 };
@@ -26,6 +27,26 @@ export const kimoPublication = {
     "A knowledge-guided approach to planning tasks and coordinating different kinds of AI agents. KiMO turns domain knowledge into workflows that experts can inspect and refine, demonstrated through a manufacturing use case.",
   url: "https://dl.acm.org/doi/epdf/10.65109/WTIF5096",
 };
+export const statecheck = {
+  id: "statecheck",
+  title: "Statecheck",
+  category: "Products",
+  status: "Interactive demo",
+  summary: "Retry a rejected signup with your work intact.",
+  description:
+    "I built Statecheck so product teams could review what happens after a signup stalls or fails. Choose a synthetic profile, trigger a rejection, and follow the same profile through recovery.",
+  features: [
+    "Choose a normal response, a three-second delay, or a simulated rejection.",
+    "Retry from the keyboard with the same profile and see each step in a timestamped trace.",
+    "Run the demo entirely in your browser with synthetic data.",
+  ],
+  focus:
+    "Give someone who hits an error a clear next action and spare them the work of starting over.",
+  tags: ["React", "TypeScript", "Interaction design"],
+  live: "/statecheck/",
+  liveLabel: "Try it free",
+} satisfies Project;
+
 export const projects: Project[] = [
   {
     id: "kavanah",
@@ -295,6 +316,7 @@ export const projects: Project[] = [
     github: "https://github.com/LeeoniIsrael/calculator",
     live: "https://leeoniisrael.github.io/calculator",
   },
+  statecheck,
 ];
 export const experiences = [
   {

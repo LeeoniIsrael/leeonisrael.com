@@ -8,6 +8,17 @@ export type ProjectScreen = {
 };
 
 export const projectScreens: Record<string, ProjectScreen[]> = {
+  statecheck: [
+    {
+      name: "Signup rejection",
+      src: "/images/statecheck-rejection.png",
+      width: 1440,
+      height: 960,
+      format: "web",
+      caption:
+        "The selected demo profile is preserved and Retry signup has keyboard focus.",
+    },
+  ],
   apex: [
     {
       name: "Project site",

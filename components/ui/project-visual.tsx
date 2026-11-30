@@ -78,6 +78,7 @@ export function ProjectVisual({
       <div className="project-preview preview-web" data-preview="web">
         <Image
           src={screen?.src ?? project.image!}
+          unoptimized={project.id === "statecheck"}
           alt={
             screen?.caption
               ? `${project.title} ${screen.name.toLowerCase()} · ${screen.caption}`

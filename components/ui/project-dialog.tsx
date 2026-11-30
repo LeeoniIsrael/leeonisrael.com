@@ -318,12 +318,15 @@ export function ProjectDialog({
                       <a
                         className="text-link"
                         href={project.live}
-                        target="_blank"
+                        target={
+                          project.live.startsWith("/") ? undefined : "_blank"
+                        }
                         rel="noreferrer"
                       >
-                        {project.id === "weather"
-                          ? "Watch demo"
-                          : "Visit project"}
+                        {project.liveLabel ??
+                          (project.id === "weather"
+                            ? "Watch demo"
+                            : "Visit project")}
                         <ArrowUpRight size={16} />
                       </a>
                     )}

@@ -2525,6 +2525,32 @@ h2 {
   object-fit: contain;
 }
 
+/* A wide interface follows the three mobile showcases. */
+.showcase-statecheck {
+  max-width: 1352px;
+  margin-inline: auto;
+}
+.showcase-statecheck .statecheck-media {
+  padding: 0;
+  aspect-ratio: 3 / 2;
+  background: transparent;
+}
+.statecheck-media .preview-web {
+  padding: 0;
+}
+@media (min-width: 1001px) {
+  .projects-section .showcase-statecheck .showcase-inner {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.8fr);
+  }
+  .showcase-statecheck .showcase-copy {
+    grid-area: 1 / 2;
+    justify-self: end;
+  }
+  .showcase-statecheck .statecheck-media {
+    grid-area: 1 / 1;
+  }
+}
+
 /* Three mobile products: shared framing, distinct motions tied to ordinary scroll. */
 .mobile-showcase {
   max-width: 1352px;
