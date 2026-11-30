@@ -33,6 +33,6 @@ Desktop index previews live in `components/ui/project-peek.tsx`. `components/ui/
 
 Mobile screen assets and their labels/dimensions are defined in `lib/project-screens.ts`. All nine supplied screens retain their original proportions and can be viewed with screen buttons or arrow keys.
 
-The main showcase order is Kavanah, ONHAND, Signify. `components/ui/project-showcase.tsx` implements the latter two distinct, unpinned scroll compositions. Spotify Splitter is available through the project index.
+The main showcase order is Kavanah, ONHAND, Signify, Statecheck. `components/ui/project-showcase.tsx` implements the ONHAND and Signify scroll compositions. Statecheck uses the verified browser-demo screenshot and the existing web preview. The same-origin `/statecheck/` link serves the static app in `public/statecheck/` through a scoped rewrite. Spotify Splitter is available through the project index.
 
 The hero design, portrait cutout source, and complete imagegen prompt are documented in `docs/minimalist-hero.md`. Previous footer experiments remain unused.

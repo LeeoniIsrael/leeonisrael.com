@@ -2,7 +2,7 @@
 import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
-import { projects, type Project } from "@/lib/portfolio";
+import { projects, statecheck, type Project } from "@/lib/portfolio";
 import { ProjectDialog } from "@/components/ui/project-dialog";
 import { ProjectPeek } from "@/components/ui/project-peek";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
@@ -72,6 +72,33 @@ export default function Projects() {
           />
         );
       })}
+      <article
+        className="showcase-statecheck"
+        data-showcase="statecheck"
+        aria-labelledby="statecheck-title"
+      >
+        <Reveal className="showcase-inner">
+          <div className="scroll-heading showcase-copy">
+            <span className="project-category">
+              Web product / {statecheck.status}
+            </span>
+            <h3 id="statecheck-title">{statecheck.title}</h3>
+            <p>{statecheck.summary}</p>
+            <p className="feature-detail">{statecheck.description}</p>
+            <a className="button-primary" href={statecheck.live}>
+              {statecheck.liveLabel} <ArrowRight size={19} aria-hidden="true" />
+            </a>
+          </div>
+          <button
+            type="button"
+            className="feature-media statecheck-media"
+            onClick={() => open(statecheck, 0)}
+            aria-label="Enlarge the Statecheck signup rejection screenshot"
+          >
+            <ProjectVisual project={statecheck} />
+          </button>
+        </Reveal>
+      </article>
       <div className="section-wrap">
         <div className="project-heading">
           <div>
