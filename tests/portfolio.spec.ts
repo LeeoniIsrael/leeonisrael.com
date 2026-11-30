@@ -10,14 +10,14 @@ test("all projects and the complete original career remain accessible", async ({
   await page.goto("/");
   for (const [name, count] of [
     ["AI & agents", 5],
-    ["Products", 6],
+    ["Products", 7],
     ["Experiments", 3],
-    ["All", 14],
+    ["All", 15],
   ] as const) {
     await page.getByRole("button", { name, exact: true }).click();
     await expect(page.locator(".project-card")).toHaveCount(count);
   }
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < (await page.locator(".project-cover").count()); i++) {
     const trigger = page.locator(".project-cover").nth(i);
     await trigger.click();
     await expect(page.getByRole("dialog")).toBeVisible();
@@ -222,7 +222,7 @@ test("project formats preserve full screens and the illustrated footer works", a
     page.locator(".project-index [data-preview=mobile]"),
   ).toHaveCount(5);
   await expect(page.locator(".project-index [data-preview=web]")).toHaveCount(
-    9,
+    10,
   );
   await expect(page.locator(".project-index [data-preview=logo]")).toHaveCount(
     0,
@@ -414,14 +414,14 @@ test("three featured mobile products have distinct scroll motion and direct scre
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
-  await expect(page.locator("[data-showcase]")).toHaveCount(3);
+  await expect(page.locator("[data-showcase]")).toHaveCount(4);
   expect(
     await page
       .locator("[data-showcase]")
       .evaluateAll((elements) =>
         elements.map((el) => el.getAttribute("data-showcase")),
       ),
-  ).toEqual(["kavanah", "onhand", "signify"]);
+  ).toEqual(["kavanah", "onhand", "signify", "statecheck"]);
   await expect(page.locator(".selected-pair")).toHaveCount(0);
   await expect(
     page.locator(".project-cover[data-project=spotify]"),
