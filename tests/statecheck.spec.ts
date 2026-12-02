@@ -50,13 +50,21 @@ for (const viewport of [
       requests.every((url) => new URL(url).origin === new URL(baseURL!).origin),
     ).toBe(true);
 
-    await page.getByLabel("Demo profile").selectOption("micah");
-    await page.getByText("Server rejection", { exact: true }).click();
-    await page.getByRole("button", { name: "Create workspace" }).press("Enter");
+    const profile = page.getByLabel("Sample profile");
+    const signup = page.getByRole("button", { name: "Try demo signup" });
+    await expect(page.getByText(/No real account is created/)).toBeInViewport();
+    await expect(signup).toBeInViewport({ ratio: 1 });
+    await expect(profile).toHaveValue("robin");
+    await expect(
+      page.getByRole("radio", { name: /Server rejection/ }),
+    ).toBeChecked();
+    await profile.selectOption("micah");
+    await signup.press("Enter");
     const retry = page.getByRole("button", { name: "Retry signup" });
     await expect(retry).toBeFocused();
-    await expect(page.getByLabel("Demo email")).toHaveValue(
-      "micah@example.invalid",
+    await expect(profile).toHaveValue("micah");
+    await expect(profile).toHaveAccessibleDescription(
+      "Sample email: micah@example.invalid",
     );
     await expect(page.getByText("Sim 409", { exact: true })).toBeVisible();
     const result = await new AxeBuilder({ page })
