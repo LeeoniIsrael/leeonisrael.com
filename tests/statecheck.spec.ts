@@ -51,7 +51,7 @@ for (const viewport of [
     ).toBe(true);
 
     const profile = page.getByLabel("Sample profile");
-    const signup = page.getByRole("button", { name: "Try demo signup" });
+    const signup = page.getByRole("button", { name: "Make the demo fail" });
     await expect(page.getByText(/No real account is created/)).toBeInViewport();
     await expect(signup).toBeInViewport({ ratio: 1 });
     await expect(profile).toHaveValue("robin");
@@ -62,6 +62,9 @@ for (const viewport of [
     await signup.press("Enter");
     const retry = page.getByRole("button", { name: "Retry signup" });
     await expect(retry).toBeFocused();
+    await expect(page.getByText("2 fields to re-enter", { exact: true })).toBeVisible();
+    await expect(page.getByText("0 fields to re-enter", { exact: true })).toBeVisible();
+    await expect(page.locator(".compare-case.kept small")).toHaveText("Micah Reed · micah@example.invalid");
     await expect(profile).toHaveValue("micah");
     await expect(profile).toHaveAccessibleDescription(
       "Sample email: micah@example.invalid",
