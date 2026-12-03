@@ -32,13 +32,13 @@ export const statecheck = {
   title: "Statecheck",
   category: "Products",
   status: "Interactive demo",
-  summary: "Retry a rejected signup with your work intact.",
+  summary: "Check that a failed signup doesn’t make people start over.",
   description:
-    "I built Statecheck so product teams could review what happens after a signup stalls or fails. Choose a synthetic profile, trigger a rejection, and follow the same profile through recovery.",
+    "A form can show a clear error and still erase every answer. I built Statecheck to make that failure easy to review, then turn the expected recovery into a test a team can keep.",
   features: [
     "Choose a normal response, a three-second delay, or a simulated rejection.",
     "Retry from the keyboard with the same profile and see each step in a timestamped trace.",
-    "Run the demo entirely in your browser with synthetic data.",
+    "Take a three-step QA checklist or export a Playwright regression test for a local form.",
   ],
   focus:
     "Give someone who hits an error a clear next action and spare them the work of starting over.",
