@@ -84,6 +84,12 @@ for (const viewport of [
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
+    await page.getByRole("link", { name: "Use this check on your form" }).click();
+    await expect(page.getByRole("heading", { name: "One failure. Zero retyping." })).toBeFocused();
+    await page.getByText("View test and adaptation guide").click();
+    await expect(page.getByLabel("Test source")).toContainText("expect(attempts).toEqual([draft, draft])");
+    const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download .spec.ts" }).click()]);
+    expect(download.suggestedFilename()).toBe("signup-recovery.spec.ts");
     expect(errors).toEqual([]);
   });
 }
